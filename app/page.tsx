@@ -3,7 +3,6 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
-  CaretRight,
   CircleNotch,
   GoogleLogo,
   WarningCircle,
@@ -63,11 +62,6 @@ function FillingPreview() {
               />
             );
           })}
-          <CaretRight
-            size={14}
-            weight="bold"
-            className="shrink-0 text-hairline"
-          />
         </div>
       ))}
     </div>
@@ -111,9 +105,9 @@ export default function WelcomeScreen() {
               데일리롤
             </span>
             <h1 className="text-[28px] font-bold leading-[1.3] tracking-[-0.5px] text-fg sm:text-[32px]">
-              사진첩 속 장면으로,
+              사진첩 속 장면으로
               <br />
-              해온 시간을 돌아보다
+              시간을 돌아보다
             </h1>
             <p className="text-sm leading-[1.5] text-muted">
               체크가 아니라 내가 고른 한 장이 칸을 채워요.
