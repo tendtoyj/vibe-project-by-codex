@@ -8,65 +8,9 @@ import {
   WarningCircle,
 } from "@phosphor-icons/react";
 import { MobileFrame } from "./_components/mobile-frame";
+import { PhotoGallery } from "./_components/photo-gallery";
 
 type AuthStatus = "idle" | "loading" | "error";
-
-// 채워지는 줄 미리보기용 더미 구성 — 각 줄이 서로 다른 진척으로 채워진다.
-// (mint는 상호작용/선택 전용이므로 사진 타일은 중립 톤 그라데이션으로 둔다)
-const TILE_GRADIENTS = [
-  "linear-gradient(135deg, #e8efe9, #cdd9d2)",
-  "linear-gradient(135deg, #efe9e2, #d9cfc3)",
-  "linear-gradient(135deg, #e6ebf0, #cdd6df)",
-  "linear-gradient(135deg, #f0ece6, #ddd3c6)",
-  "linear-gradient(135deg, #e9ece9, #d2d8d1)",
-];
-
-const TILES_PER_ROW = 11;
-const PREVIEW_ROWS = [
-  { filled: 4 },
-  { filled: 3 },
-  { filled: 2 },
-];
-
-function FillingPreview() {
-  return (
-    <div
-      className="flex flex-col gap-2.5"
-      aria-hidden
-    >
-      {PREVIEW_ROWS.map((row, rowIndex) => (
-        <div key={rowIndex} className="flex items-center gap-1.5">
-          {Array.from({ length: TILES_PER_ROW }).map((_, tileIndex) => {
-            const isFilled = tileIndex < row.filled;
-            // 왼쪽→오른쪽, 위→아래 순으로 잔잔히 자리 잡도록 stagger
-            const delay = (rowIndex * 2 + tileIndex) * 90;
-            return (
-              <div
-                key={tileIndex}
-                className={
-                  isFilled
-                    ? "animate-tile-fill aspect-square flex-1 rounded-[2px]"
-                    : "aspect-square flex-1 rounded-[2px] border border-hairline bg-surface-neutral"
-                }
-                style={
-                  isFilled
-                    ? {
-                        background:
-                          TILE_GRADIENTS[
-                            (rowIndex * 2 + tileIndex) % TILE_GRADIENTS.length
-                          ],
-                        animationDelay: `${delay}ms`,
-                      }
-                    : undefined
-                }
-              />
-            );
-          })}
-        </div>
-      ))}
-    </div>
-  );
-}
 
 export default function WelcomeScreen() {
   const router = useRouter();
@@ -98,7 +42,7 @@ export default function WelcomeScreen() {
       <main className="flex min-h-dvh flex-col px-6 pb-10 pt-14">
         {/* 가치 + 미리보기: 화면 중앙에서 제품 정체성을 전한다 */}
         <div className="flex flex-1 flex-col justify-center gap-12">
-          <FillingPreview />
+          <PhotoGallery />
 
           <div className="flex flex-col gap-3">
             <span className="text-[13px] font-bold tracking-tight text-brand">
